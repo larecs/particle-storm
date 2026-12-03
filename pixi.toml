@@ -27,7 +27,7 @@ test-contacts = { cmd = "mojo run -I . tests/test_contacts.mojo" }
 
 [dependencies]
 # 1.0.0b2 release candidate, pinned until the beta package is published.
-larecs = { git = "https://github.com/larecs/larecs.git", rev = "613acf8401fd312a8f98500def3cc28f3615c4c9" }
+larecs = { git = "https://github.com/larecs/larecs.git", rev = "33cbba704a9d6d3e597c1c91a41a1d747cca42ac" }
 mojo = ">=1.0.0,<1.1.0"
 mojo-tracy = ">=1.1.0,<2"
 max = ">=26.5.0,<26.6"

@@ -34,11 +34,7 @@ def main() raises:
     var options = Options.parse()
     var world = World[
         Position, Velocity, Acceleration, ParticleType, Deposit, Obstacle
-    ](
-        execution_config=ThreadedExecutionConfig(
-            workers=num_physical_cores(), min_parallel_rows=8192
-        )
-    )
+    ]()
     # Keeps unchanged columns on the device between GPU kernel runs.
     world.reuse_device_copies(options.on_gpu)
     world.resources.add(
@@ -47,7 +43,12 @@ def main() raises:
     add_default_obstacles(world)
     add_particles(world, options.particles)
 
-    var scheduler = Scheduler(world^)
+    var scheduler = Scheduler(
+        world^,
+        execution_config=ThreadedExecutionConfig(
+            workers=num_physical_cores(), min_parallel_rows=8192
+        ),
+    )
     scheduler.add_system(TimeSystem(frame_limit=options.frames))
     scheduler.add_system(EditorSystem())
     scheduler.add_system(ObstacleSystem())
