@@ -231,7 +231,7 @@ struct ContactSystem[backend: ExecutionBackend](System):
         """
         for _ in range(self.passes):
             context.run[count_kernel, backend=Self.backend]()
-            ref resources = context.world[].resources
+            ref resources = context.resources()
             resources.get[ContactGrid]().set_counts(
                 resources.read[ContactCounts]()
             )
