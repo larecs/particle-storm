@@ -2,7 +2,7 @@
 
 
 @fieldwise_init
-struct ParticleType(ImplicitlyCopyable, Movable):
+struct ParticleType:
     """Index selecting a particle's response time and display color."""
 
     var id: Int

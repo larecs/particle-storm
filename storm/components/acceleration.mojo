@@ -2,7 +2,7 @@
 
 
 @fieldwise_init
-struct Acceleration(ImplicitlyCopyable, Movable):
+struct Acceleration:
     """Particle acceleration in meters per second squared."""
 
     var ddx: Float32

@@ -2,7 +2,7 @@
 
 
 @fieldwise_init
-struct Obstacle(ImplicitlyCopyable, Movable):
+struct Obstacle:
     """Marks an entity as a solid circle or rotated rectangle.
 
     The entity's Position is the shape's center. Use `ObstacleBuilder` to
